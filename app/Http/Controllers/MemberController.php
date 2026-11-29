@@ -40,22 +40,30 @@ class MemberController extends Controller
      */
     public function borrowBook(Request $request, Member $member)
     {
-        // Validasi input sederhana (sudah disediakan)
+        // Validasi input
         $request->validate([
             'book_id' => 'required|exists:books,id',
         ]);
 
-        // TODO: cari Book berdasarkan $request->book_id
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($request, $member) {
+            $book = \App\Models\Book::where('id', $request->book_id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
+            if (!$book->is_available) {
+                return response()->json(['message' => 'Buku sedang dipinjam'], 409);
+            }
 
-        // TODO: cek apakah buku masih tersedia (is_available)
+            $book->update([
+                'member_id' => $member->id,
+                'is_available' => false,
+            ]);
 
-
-        // TODO: update Book -> hubungkan ke member ini dan tandai tidak tersedia
-
-
-        // TODO: kembalikan response JSON, contoh:
-        // return response()->json(['message' => 'Buku berhasil dipinjam']);
+            return response()->json([
+                'message' => 'Buku berhasil dipinjam',
+                'data' => new \App\Http\Resources\BookResource($book)
+            ], 200);
+        });
     }
 
     /**
@@ -68,13 +76,15 @@ class MemberController extends Controller
      */
     public function returnBook(Member $member, Book $book)
     {
-        // TODO: cek apakah $book->member_id sama dengan $member->id
+        if ($book->member_id !== $member->id) {
+            return response()->json(['message' => 'Buku tidak sedang dipinjam oleh anggota ini'], 409);
+        }
 
+        $book->update([
+            'member_id' => null,
+            'is_available' => true,
+        ]);
 
-        // TODO: update Book -> lepaskan relasi dan tandai tersedia kembali
-
-
-        // TODO: kembalikan response JSON, contoh:
-        // return response()->json(['message' => 'Buku berhasil dikembalikan']);
+        return response()->json(['message' => 'Buku berhasil dikembalikan'], 200);
     }
 }

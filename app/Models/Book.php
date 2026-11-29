@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
 {
-    protected $fillable = ['title', 'author', 'is_available', 'member_id'];
+    protected $fillable = ['title', 'author', 'is_available', 'member_id', 'file_path'];
 
     protected $casts = [
         'is_available' => 'boolean',

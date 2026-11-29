@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::create('members', function (Blueprint $table) {
             $table->id();
 
-            // TODO 1: Tambahkan kolom 'name' bertipe string
-            // Contoh format: $table->string('nama_kolom');
+            $table->string('name');
 
 
             $table->timestamps();

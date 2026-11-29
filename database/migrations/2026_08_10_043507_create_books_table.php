@@ -19,7 +19,7 @@ return new class extends Migration
 
             // Kolom foreign key ke table members.
             // nullable() karena buku bisa belum dipinjam siapa pun.
-            $table->foreignId('member_id')->nullable()->constrained();
+            $table->foreignId('member_id')->nullable()->constrained()->onDelete('set null');
 
             $table->timestamps();
         });
