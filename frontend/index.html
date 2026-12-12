@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Buku Perpustakaan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD23F',
+        'on-primary': '#000000',
+        'secondary': '#BDE0FE',
+        'on-secondary': '#000000',
+        'surface': '#FFF8E7',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'on-surface-muted': '#333025',
+        'border': '#000000',
+        'error': '#D00000',
+        'on-error': '#FFFFFF',
+        'error-surface': '#FFEDEA',
+        'on-error-surface': '#D00000',
+        'success': '#0A7D32',
+        'on-success': '#FFFFFF',
+        'success-surface': '#E8F5E9',
+        'on-success-surface': '#0A7D32',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '75ms',
+        'surface-enter': '120ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&amp;family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] bg-surface px-page-margin py-section">
+    <div class="w-full max-w-[720px] mx-auto flex flex-col gap-gutter-xl">
+
+      <header>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg uppercase tracking-tight text-on-surface">KATALOG BUKU PERPUSTAKAAN</h1>
+      </header>
+
+      <!-- Auth Card: status + logout (saat login) dan form login (saat belum login) -->
+      <section aria-label="Autentikasi" class="bg-surface-card text-on-surface-card border-[3px] border-border rounded shadow-[6px_6px_0_#000000] p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <p id="auth-status" class="font-body text-body-md text-on-surface-card">
+            Belum login. Login sebagai admin untuk menambah atau menghapus buku.
+          </p>
+          <button id="logout-btn" type="button" hidden class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm bg-surface-card text-on-surface-card border-[3px] border-border rounded shadow-[4px_4px_0_#000000] transition-transform duration-press ease-press active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border">
+            <span class="font-label text-label-lg uppercase">Logout</span>
+          </button>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface-card">Email admin</span>
+              <input id="email-input" name="email" type="email" placeholder="admin@perpustakaan.id" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface-card text-on-surface-card border-[3px] border-border rounded font-body text-body-md placeholder:text-on-surface-muted focus:outline-none focus:ring-0 focus:bg-surface">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface-card">Password</span>
+              <input id="password-input" name="password" type="password" placeholder="••••••••" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface-card text-on-surface-card border-[3px] border-border rounded font-body text-body-md placeholder:text-on-surface-muted focus:outline-none focus:ring-0 focus:bg-surface">
+            </label>
+          </div>
+
+          <div class="flex flex-col items-start gap-gutter-xs">
+            <button id="login-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-sm bg-primary text-on-primary border-[3px] border-border rounded shadow-[4px_4px_0_#000000] transition-transform duration-press ease-press active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border">
+              <span class="font-label text-label-lg uppercase">Login</span>
+            </button>
+            <p id="login-message" role="alert" class="font-body text-body-sm text-error" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Book Catalog Card: semua pengguna bisa melihat -->
+      <section aria-label="Daftar Buku" class="bg-surface-card text-on-surface-card border-[3px] border-border rounded shadow-[6px_6px_0_#000000] p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <header>
+          <h2 class="font-headline text-headline-md uppercase text-on-surface-card">DAFTAR BUKU</h2>
+        </header>
+
+        <!-- Loading state -->
+        <div id="books-loading" role="status" aria-live="polite" hidden class="bg-surface border-[3px] border-border rounded p-gutter-xl flex flex-col items-center justify-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+            <span class="w-4 h-4 bg-primary border-[3px] border-border animate-bounce"></span>
+            <span class="w-4 h-4 bg-secondary border-[3px] border-border animate-bounce" style="animation-delay: 120ms;"></span>
+            <span class="w-4 h-4 bg-primary border-[3px] border-border animate-bounce" style="animation-delay: 240ms;"></span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-card">Memuat katalog...</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="books-error" role="alert" hidden class="bg-error-surface text-on-error-surface border-[3px] border-border rounded p-gutter-lg font-body text-body-md"></div>
+
+        <!-- Diisi oleh app.js -->
+        <div id="book-list" class="flex flex-col gap-gutter-md"></div>
+
+        <!-- Diisi oleh app.js -->
+        <nav id="pagination" aria-label="Navigasi halaman" class="pt-gutter-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md"></nav>
+      </section>
+
+      <!-- Admin-only: hanya tampil saat role admin -->
+          <!-- Admin-only: hanya tampil saat role admin. Dipakai untuk tambah dan edit buku -->
+      <section id="add-section" aria-label="Tambah atau Edit Buku" hidden class="bg-surface-card text-on-surface-card border-[3px] border-border rounded shadow-[6px_6px_0_#000000] p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <header>
+          <h2 id="form-heading" class="font-headline text-headline-md uppercase text-on-surface-card">TAMBAH BUKU (ADMIN)</h2>
+        </header>
+
+        <form id="add-form" class="flex flex-col gap-gutter-md" novalidate>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface-card">Judul</span>
+            <input id="judul-input" name="title" type="text" placeholder="Contoh: Cantik Itu Luka" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface-card text-on-surface-card border-[3px] border-border rounded font-body text-body-md placeholder:text-on-surface-muted focus:outline-none focus:ring-0 focus:bg-surface">
+            <span id="judul-error" data-error-for="title" role="alert" class="font-body text-body-sm text-error" hidden></span>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface-card">Penulis</span>
+            <input id="penulis-input" name="author" type="text" placeholder="Contoh: Eka Kurniawan" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface-card text-on-surface-card border-[3px] border-border rounded font-body text-body-md placeholder:text-on-surface-muted focus:outline-none focus:ring-0 focus:bg-surface">
+            <span id="penulis-error" data-error-for="author" role="alert" class="font-body text-body-sm text-error" hidden></span>
+          </label>
+
+          <p id="form-general-error" role="alert" class="font-body text-body-sm text-error" hidden></p>
+          <p id="form-success" role="status" class="font-body text-body-sm text-success" hidden></p>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <button id="add-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-sm bg-primary text-on-primary border-[3px] border-border rounded shadow-[4px_4px_0_#000000] transition-transform duration-press ease-press active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border">
+              <span class="font-label text-label-lg uppercase">Simpan Buku</span>
+            </button>
+            <button id="cancel-edit-btn" type="button" hidden class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm bg-surface-card text-on-surface-card border-[3px] border-border rounded shadow-[4px_4px_0_#000000] transition-transform duration-press ease-press active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border">
+              <span class="font-label text-label-lg uppercase">Batal</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
